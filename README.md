@@ -2,7 +2,7 @@
 
 A comprehensive cybersecurity tool that provides real-time password strength analysis with visual feedback and educational insights. Built with Spring Boot backend and Angular frontend to demonstrate modern security principles through interactive visualization.
 
-![Password Analyzer Demo](https://img.shields.io/badge/Security-Analysis-brightgreen) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.0-brightgreen) ![Angular](https://img.shields.io/badge/Angular-17-red) ![Chart.js](https://img.shields.io/badge/Chart.js-4.4.0-ff6384)
+![Password Analyzer Demo](https://img.shields.io/badge/Security-Analysis-brightgreen) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5.4-brightgreen) ![Angular](https://img.shields.io/badge/Angular-18-red) ![Chart.js](https://img.shields.io/badge/Chart.js-4.4.0-ff6384)
 
 ## 🎯 **Overview**
 

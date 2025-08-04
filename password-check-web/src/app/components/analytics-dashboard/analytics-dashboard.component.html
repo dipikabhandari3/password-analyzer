@@ -1,0 +1,69 @@
+<div class="analytics-container">
+  <div class="header">
+    <h1>📊 Password Analytics Dashboard</h1>
+    <p>Insights from password strength analysis</p>
+  </div>
+
+  <div *ngIf="analytics" class="analytics-content">
+    <!-- Summary Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h3>Total Passwords Analyzed</h3>
+        <div class="stat-value">{{ analytics.totalPasswordsChecked }}</div>
+      </div>
+
+      <div class="stat-card">
+        <h3>Average Entropy</h3>
+        <div class="stat-value">{{ analytics.averageEntropy | number:'1.1-1' }} bits</div>
+      </div>
+
+      <div class="stat-card">
+        <h3>Strong Passwords</h3>
+        <div class="stat-value">{{ analytics.strengthDistribution['Strong'] || 0 }}</div>
+      </div>
+
+      <div class="stat-card">
+        <h3>Weak Passwords</h3>
+        <div class="stat-value">{{ analytics.strengthDistribution['Weak'] || 0 }}</div>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="charts-grid">
+      <div class="chart-panel">
+        <h3>Password Strength Distribution</h3>
+        <div class="chart-wrapper">
+          <canvas
+            baseChart
+            [data]="strengthDistributionChartData"
+            [options]="pieChartOptions"
+            type="pie"
+          ></canvas>
+        </div>
+      </div>
+
+      <div class="chart-panel">
+        <h3>Password Length Distribution</h3>
+        <div class="chart-wrapper">
+          <canvas
+            baseChart
+            [data]="lengthDistributionChartData"
+            [options]="barChartOptions"
+            type="bar"
+          ></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Refresh Button -->
+    <div class="actions">
+      <button class="refresh-btn" (click)="loadAnalytics()">
+        🔄 Refresh Analytics
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="!analytics" class="no-data">
+    <p>No analytics data available. Start checking passwords to see insights!</p>
+  </div>
+</div>
